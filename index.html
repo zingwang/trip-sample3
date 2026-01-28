@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Osaka, Eat & Walk | 오사카 3박 4일</title>
+    <meta name="description" content="3박 4일, 먹고 걷고 또 먹은 오사카 여행 기록">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --background: #fafbfd;
+            --foreground: #1a1a2e;
+            --primary: #e85a4f;
+            --primary-light: #ff7b6b;
+            --accent: #f8b739;
+            --accent-2: #8ac4a7;
+            --surface: #f0f4f7;
+            --surface-elevated: #e8eef3;
+            --border-color: rgba(0, 0, 0, 0.08);
+            --text-primary: #1a1a2e;
+            --text-secondary: #4a5568;
+            --text-tertiary: #8b95a5;
+            --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--background);
+            color: var(--foreground);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        /* Scroll Progress */
+        .scroll-progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            z-index: 9999;
+            transition: width 0.1s ease-out;
+        }
+
+        /* Header */
+        header.nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 16px 24px;
+            background: rgba(250, 251, 253, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--border-color);
+            transform: translateY(-100%);
+            transition: transform 0.3s ease;
+        }
+
+        header.nav.visible {
+            transform: translateY(0);
+        }
+
+        header.nav .nav-inner {
+            max-width: 960px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        header.nav .logo {
+            font-weight: 600;
+            font-size: 14px;
+            color: var(--text-primary);
+        }
+
+        header.nav .nav-links {
+            display: flex;
+            gap: 24px;
+        }
+
+        header.nav .nav-links a {
+            font-size: 13px;
+            color: var(--text-secondary);
+            text-decoration: none;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        header.nav .nav-links a::after {
+            content: "";
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--primary);
+            transition: width 0.3s ease;
+        }
+
+        header.nav .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        header.nav .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero */
+        .hero {
+            position: relative;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background-image: url('https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?w=1600&q=80');
+            background-size: cover;
+            background-position: center 40%;
+            transform: scale(1.1);
+            will-change: transform;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg, rgba(0,0,0,0.2) 0%, rgba(0,0,0,0.45) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 0 24px;
+            will-change: opacity, transform;
+        }
+
+        .hero-tag {
+            text-transform: uppercase;
+            font-size: 11px;
+            color: rgba(255,255,255,0.7);
+            letter-spacing: 0.25em;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            color: #fff;
+            font-weight: 300;
+            line-height: 1.1;
+            letter-spacing: -0.02em;
+        }
+
+        .hero h1 span {
+            font-style: italic;
+            font-weight: 400;
+            color: rgba(255,255,255,0.85);
+        }
+
+        .hero-subtitle {
+            font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+            color: rgba(255,255,255,0.75);
+            font-weight: 300;
+            margin-top: 24px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            background: var(--primary);
+            color: #fff;
+            font-weight: 500;
+            font-size: 14px;
+            border-radius: 100px;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-light);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(232, 90, 79, 0.3);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            background: transparent;
+            color: #fff;
+            font-weight: 500;
+            font-size: 14px;
+            border-radius: 100px;
+            border: 1px solid rgba(255,255,255,0.35);
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255,255,255,0.1);
+            border-color: rgba(255,255,255,0.6);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 32px;
+            left: 50%;
+            transform: translateX(-50%);
+            opacity: 0.5;
+        }
+
+        .scroll-dot-container {
+            width: 20px;
+            height: 32px;
+            border-radius: 100px;
+            border: 1.5px solid rgba(255,255,255,0.4);
+            display: flex;
+            justify-content: center;
+            padding-top: 6px;
+        }
+
+        .scroll-dot {
+            width: 4px;
+            height: 8px;
+            background: rgba(255,255,255,0.7);
+            border-radius: 100px;
+            animation: scrollDot 1.5s ease-in-out infinite;
+        }
+
+        @keyframes scrollDot {
+            0%, 100% { transform: translateY(0); opacity: 1; }
+            50% { transform: translateY(8px); opacity: 0.3; }
+        }
+
+        /* Wave Divider */
+        .wave-divider {
+            width: 100%;
+            height: 60px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .wave-divider svg {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        .wave-divider.flip {
+            transform: rotate(180deg);
+        }
+
+        /* Snapshot Section */
+        .snapshot {
+            padding: 80px 24px;
+            background: var(--background);
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .snapshot-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        @media (min-width: 640px) {
+            .snapshot-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .snapshot-card {
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 24px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .snapshot-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(0,0,0,0.08);
+        }
+
+        .snapshot-card .icon {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .snapshot-card .label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--text-tertiary);
+            margin-bottom: 4px;
+        }
+
+        .snapshot-card .value {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        /* Section Common */
+        .section {
+            padding: 80px 24px;
+        }
+
+        @media (min-width: 1024px) {
+            .section {
+                padding: 120px 24px;
+            }
+        }
+
+        .section-label {
+            text-transform: uppercase;
+            font-size: 11px;
+            letter-spacing: 0.2em;
+            color: var(--text-tertiary);
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: clamp(1.5rem, 4vw, 2rem);
+            font-weight: 300;
+            color: var(--text-primary);
+            line-height: 1.4;
+            margin-bottom: 48px;
+        }
+
+        /* Timeline */
+        .timeline {
+            background: var(--background);
+        }
+
+        .day-block {
+            margin-bottom: 40px;
+        }
+
+        .day-block:last-child {
+            margin-bottom: 0;
+        }
+
+        .day-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .day-number {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--primary);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .day-title {
+            font-size: 16px;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .day-items {
+            padding-left: 20px;
+            margin-left: 20px;
+            border-left: 2px solid var(--surface-elevated);
+        }
+
+        .day-item {
+            position: relative;
+            padding: 12px 0 12px 24px;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .day-item::before {
+            content: '';
+            position: absolute;
+            left: -6px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 10px;
+            height: 10px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+
+        /* Food Section */
+        .food-section {
+            background: var(--surface);
+        }
+
+        .food-grid {
+            display: grid;
+            gap: 20px;
+        }
+
+        @media (min-width: 640px) {
+            .food-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .food-card {
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            will-change: transform;
+        }
+
+        .food-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 32px rgba(0,0,0,0.08);
+        }
+
+        .food-card img {
+            width: 100%;
+            aspect-ratio: 3/2;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .food-card:hover img {
+            transform: scale(1.03);
+        }
+
+        .food-card-body {
+            padding: 20px;
+        }
+
+        .food-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .food-card h4 {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .food-tag {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--primary);
+            background: var(--surface);
+            padding: 4px 10px;
+            border-radius: 100px;
+        }
+
+        .food-card p {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .food-price {
+            margin-top: 12px;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        /* Stay Section */
+        .stay-section {
+            background: var(--background);
+        }
+
+        .stay-image {
+            border-radius: 16px;
+            overflow: hidden;
+            margin-bottom: 32px;
+            position: relative;
+        }
+
+        .stay-image img {
+            width: 100%;
+            aspect-ratio: 16/9;
+            object-fit: cover;
+        }
+
+        .passport-stamp {
+            position: absolute;
+            bottom: 16px;
+            right: 16px;
+            width: 80px;
+            height: 80px;
+            opacity: 0.5;
+            transform: rotate(-12deg);
+        }
+
+        .stay-grid {
+            display: grid;
+            gap: 20px;
+        }
+
+        @media (min-width: 768px) {
+            .stay-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        .stay-card {
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 24px;
+            transition: all 0.3s ease;
+        }
+
+        .stay-card:hover {
+            box-shadow: 0 8px 24px rgba(0,0,0,0.06);
+            transform: translateY(-2px);
+        }
+
+        .stay-card-label {
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            margin-bottom: 16px;
+        }
+
+        .stay-card-label.good {
+            color: var(--accent-2);
+        }
+
+        .stay-card-label.note {
+            color: var(--accent);
+        }
+
+        .stay-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .stay-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .stay-list li span.icon {
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .stay-list li span.icon.plus {
+            color: var(--accent-2);
+        }
+
+        .stay-list li span.icon.minus {
+            color: var(--accent);
+        }
+
+        /* Expense Section */
+        .expense-section {
+            background: var(--surface);
+        }
+
+        .expense-list {
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .expense-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .expense-item:last-child {
+            border-bottom: none;
+            background: var(--primary);
+            color: #fff;
+            font-weight: 600;
+        }
+
+        /* Tips Section */
+        .tips-section {
+            background: var(--background);
+        }
+
+        .tips-section .container {
+            max-width: 680px;
+        }
+
+        .tip-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            padding: 18px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .tip-item:last-child {
+            border-bottom: none;
+        }
+
+        .tip-category {
+            flex-shrink: 0;
+            width: 64px;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: var(--primary);
+            padding-top: 3px;
+        }
+
+        .tip-text {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* Packing */
+        .packing-section {
+            background: var(--surface);
+        }
+
+        .packing-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        @media (min-width: 640px) {
+            .packing-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .packing-item {
+            background: #fff;
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 16px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+
+        .packing-item:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        /* Review Section */
+        .review-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: #fff;
+            text-align: center;
+            padding: 80px 24px;
+        }
+
+        .review-section .section-label {
+            color: rgba(255,255,255,0.7);
+        }
+
+        .review-section .section-title {
+            color: #fff;
+            margin-bottom: 24px;
+        }
+
+        .review-quote {
+            font-size: 1.1rem;
+            font-style: italic;
+            line-height: 1.9;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+
+        .review-rating {
+            margin-top: 24px;
+            font-size: 1.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--foreground);
+            color: var(--text-tertiary);
+            text-align: center;
+            padding: 32px 24px;
+            font-size: 13px;
+        }
+
+        footer a {
+            color: var(--accent);
+            text-decoration: none;
+        }
+
+        /* Scroll Reveal Animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal.left {
+            transform: translateX(-30px);
+        }
+
+        .reveal.left.visible {
+            transform: translateX(0);
+        }
+
+        .reveal.right {
+            transform: translateX(30px);
+        }
+
+        .reveal.right.visible {
+            transform: translateX(0);
+        }
+
+        /* Responsive Nav */
+        @media (max-width: 640px) {
+            header.nav .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Scroll Progress -->
+    <div class="scroll-progress" id="scrollProgress"></div>
+
+    <!-- Navigation -->
+    <header class="nav" id="nav">
+        <div class="nav-inner">
+            <div class="logo">Osaka 2024</div>
+            <nav class="nav-links">
+                <a href="#schedule">Schedule</a>
+                <a href="#eat">Eat</a>
+                <a href="#stay">Stay</a>
+                <a href="#tips">Tips</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-bg" id="heroBg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content" id="heroContent">
+            <p class="hero-tag">A Personal Travel Log</p>
+            <h1>Osaka,<br><span>Eat & Walk</span></h1>
+            <p class="hero-subtitle">3박 4일, 먹고 걷고 또 먹은 오사카</p>
+            <div class="hero-buttons">
+                <a href="#eat" class="btn-primary">View Food</a>
+                <a href="#schedule" class="btn-secondary">View Schedule</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <div class="scroll-dot-container">
+                <div class="scroll-dot"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Snapshot -->
+    <section class="snapshot">
+        <div class="container">
+            <div class="snapshot-grid">
+                <div class="snapshot-card reveal">
+                    <div class="icon">📅</div>
+                    <div class="label">일정</div>
+                    <div class="value">3박 4일</div>
+                </div>
+                <div class="snapshot-card reveal" style="transition-delay: 0.1s;">
+                    <div class="icon">💰</div>
+                    <div class="label">총 비용</div>
+                    <div class="value">약 85만원</div>
+                </div>
+                <div class="snapshot-card reveal" style="transition-delay: 0.2s;">
+                    <div class="icon">🏨</div>
+                    <div class="label">숙소</div>
+                    <div class="value">난바 지역</div>
+                </div>
+                <div class="snapshot-card reveal" style="transition-delay: 0.3s;">
+                    <div class="icon">✈️</div>
+                    <div class="label">항공</div>
+                    <div class="value">진에어</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wave -->
+    <div class="wave-divider" style="background: var(--background);">
+        <svg viewBox="0 0 1200 60" preserveAspectRatio="none">
+            <path d="M0,60 C300,0 900,0 1200,60 L1200,60 L0,60 Z" fill="var(--surface)"/>
+        </svg>
+    </div>
+
+    <!-- Schedule -->
+    <section class="section timeline" id="schedule" style="background: var(--surface);">
+        <div class="container">
+            <p class="section-label reveal">Schedule</p>
+            <h2 class="section-title reveal">4일간의 오사카, 한 눈에 보기.</h2>
+
+            <div class="day-block reveal">
+                <div class="day-header">
+                    <div class="day-number">1</div>
+                    <div class="day-title">도착 & 도톤보리</div>
+                </div>
+                <div class="day-items">
+                    <div class="day-item">간사이공항 도착 (14:00)</div>
+                    <div class="day-item">라피트로 난바역 이동</div>
+                    <div class="day-item">호텔 체크인 후 짐 정리</div>
+                    <div class="day-item">도톤보리 산책 & 글리코상 인증샷</div>
+                    <div class="day-item">이치란 라멘으로 저녁</div>
+                </div>
+            </div>
+
+            <div class="day-block reveal">
+                <div class="day-header">
+                    <div class="day-number">2</div>
+                    <div class="day-title">오사카 핵심 관광</div>
+                </div>
+                <div class="day-items">
+                    <div class="day-item">오사카성 & 천수각 관람</div>
+                    <div class="day-item">신사이바시 쇼핑</div>
+                    <div class="day-item">구로몬 시장 점심 (참치회, 성게)</div>
+                    <div class="day-item">덴덴타운 구경 (피규어, 전자제품)</div>
+                    <div class="day-item">우메다 스카이빌딩 야경</div>
+                </div>
+            </div>
+
+            <div class="day-block reveal">
+                <div class="day-header">
+                    <div class="day-number">3</div>
+                    <div class="day-title">교토 당일치기</div>
+                </div>
+                <div class="day-items">
+                    <div class="day-item">한큐선으로 교토 이동 (40분)</div>
+                    <div class="day-item">후시미이나리 신사 (천 개의 도리이)</div>
+                    <div class="day-item">기요미즈데라 & 산넨자카 거리</div>
+                    <div class="day-item">니시키 시장에서 간식</div>
+                    <div class="day-item">오사카 복귀 후 현지 이자카야</div>
+                </div>
+            </div>
+
+            <div class="day-block reveal">
+                <div class="day-header">
+                    <div class="day-number">4</div>
+                    <div class="day-title">마지막 쇼핑 & 귀국</div>
+                </div>
+                <div class="day-items">
+                    <div class="day-item">아침 편의점 도시락으로 간단히</div>
+                    <div class="day-item">돈키호테 마지막 쇼핑</div>
+                    <div class="day-item">공항에서 면세품 구매</div>
+                    <div class="day-item">인천공항 도착 (19:00)</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wave -->
+    <div class="wave-divider flip" style="background: var(--surface);">
+        <svg viewBox="0 0 1200 60" preserveAspectRatio="none">
+            <path d="M0,60 C300,0 900,0 1200,60 L1200,60 L0,60 Z" fill="var(--background)"/>
+        </svg>
+    </div>
+
+    <!-- Eat -->
+    <section class="section food-section" id="eat">
+        <div class="container">
+            <p class="section-label reveal">Eat</p>
+            <h2 class="section-title reveal">맛집이라기보다, 그 순간이 맛있었다.</h2>
+
+            <div class="food-grid">
+                <div class="food-card reveal left">
+                    <div style="overflow: hidden;">
+                        <img src="https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=600&q=80" alt="이치란 라멘" loading="lazy">
+                    </div>
+                    <div class="food-card-body">
+                        <div class="food-card-header">
+                            <h4>이치란 라멘</h4>
+                            <span class="food-tag">저녁</span>
+                        </div>
+                        <p>혼밥 맞춤 1인석. 진한 돈코츠 국물에 면 경도와 농도를 취향대로. 첫날 밤의 완벽한 한 그릇.</p>
+                        <div class="food-price">1,180엔</div>
+                    </div>
+                </div>
+
+                <div class="food-card reveal right">
+                    <div style="overflow: hidden;">
+                        <img src="https://images.unsplash.com/photo-1579871494447-9811cf80d66c?w=600&q=80" alt="구로몬 시장" loading="lazy">
+                    </div>
+                    <div class="food-card-body">
+                        <div class="food-card-header">
+                            <h4>구로몬 시장 참치회</h4>
+                            <span class="food-tag">점심</span>
+                        </div>
+                        <p>신선한 참치회와 성게를 시장 한복판에서. 회전율 빠르니 줄 서도 금방.</p>
+                        <div class="food-price">2,000~3,500엔</div>
+                    </div>
+                </div>
+
+                <div class="food-card reveal left">
+                    <div style="overflow: hidden;">
+                        <img src="https://images.unsplash.com/photo-1464305795204-6f5bbfc7fb81?w=600&q=80" alt="치즈케이크" loading="lazy">
+                    </div>
+                    <div class="food-card-body">
+                        <div class="food-card-header">
+                            <h4>리쿠로 오지상 치즈케이크</h4>
+                            <span class="food-tag">간식</span>
+                        </div>
+                        <p>폭신폭신 수플레 치즈케이크. 갓 구운 타이밍 맞추면 따끈따끈하게.</p>
+                        <div class="food-price">965엔 (홀)</div>
+                    </div>
+                </div>
+
+                <div class="food-card reveal right">
+                    <div style="overflow: hidden;">
+                        <img src="https://images.unsplash.com/photo-1509315811345-672d83ef2fbc?w=600&q=80" alt="타코야끼" loading="lazy">
+                    </div>
+                    <div class="food-card-body">
+                        <div class="food-card-header">
+                            <h4>타코야끼 와나카</h4>
+                            <span class="food-tag">간식</span>
+                        </div>
+                        <p>바삭한 겉면, 크리미한 속. 글리코상 앞에서 먹는 오사카의 맛.</p>
+                        <div class="food-price">500엔</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wave -->
+    <div class="wave-divider" style="background: var(--surface);">
+        <svg viewBox="0 0 1200 60" preserveAspectRatio="none">
+            <path d="M0,0 C300,60 900,60 1200,0 L1200,60 L0,60 Z" fill="var(--background)"/>
+        </svg>
+    </div>
+
+    <!-- Stay -->
+    <section class="section stay-section" id="stay">
+        <div class="container">
+            <p class="section-label reveal">Stay</p>
+            <h2 class="section-title reveal">난바 한복판, 모든 게 걸어서 5분.</h2>
+
+            <div class="stay-image reveal">
+                <img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?w=1200&q=80" alt="Hotel" loading="lazy">
+                <svg class="passport-stamp" viewBox="0 0 100 100">
+                    <circle cx="50" cy="50" r="46" stroke="var(--primary)" stroke-width="2.5" fill="none"/>
+                    <circle cx="50" cy="50" r="40" stroke="var(--primary)" stroke-width="1.5" fill="none"/>
+                    <text x="50" y="38" text-anchor="middle" fill="var(--primary)" font-size="11" font-weight="700">OSAKA</text>
+                    <text x="50" y="52" text-anchor="middle" fill="var(--primary)" font-size="8">2024</text>
+                    <line x1="25" y1="58" x2="75" y2="58" stroke="var(--primary)" stroke-width="0.8"/>
+                    <text x="50" y="68" text-anchor="middle" fill="var(--primary)" font-size="6" letter-spacing="0.15em">JAPAN</text>
+                </svg>
+            </div>
+
+            <div class="stay-grid">
+                <div class="stay-card reveal left">
+                    <p class="stay-card-label good">Good</p>
+                    <ul class="stay-list">
+                        <li><span class="icon plus">+</span> 난바역 도보 5분, 도톤보리 3분</li>
+                        <li><span class="icon plus">+</span> 깔끔한 시설 & 넓은 욕조</li>
+                        <li><span class="icon plus">+</span> 1층 카페에서 무료 커피</li>
+                        <li><span class="icon plus">+</span> 밤늦게 돌아다녀도 안심</li>
+                    </ul>
+                </div>
+                <div class="stay-card reveal right">
+                    <p class="stay-card-label note">Note</p>
+                    <ul class="stay-list">
+                        <li><span class="icon minus">-</span> 방이 넓진 않다 (어차피 방에 있는 시간이 적었다)</li>
+                        <li><span class="icon minus">-</span> 엘리베이터가 느리다 (하지만 그게 일본 감성)</li>
+                    </ul>
+                    <p style="margin-top: 20px; font-weight: 600; color: var(--primary); font-size: 14px;">3박 약 32만원</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wave -->
+    <div class="wave-divider flip" style="background: var(--background);">
+        <svg viewBox="0 0 1200 60" preserveAspectRatio="none">
+            <path d="M0,60 C300,0 900,0 1200,60 L1200,60 L0,60 Z" fill="var(--surface)"/>
+        </svg>
+    </div>
+
+    <!-- Expense -->
+    <section class="section expense-section">
+        <div class="container" style="max-width: 600px;">
+            <p class="section-label reveal">Expense</p>
+            <h2 class="section-title reveal">총 경비 정리.</h2>
+
+            <div class="expense-list reveal">
+                <div class="expense-item">
+                    <span>항공권 (진에어 왕복)</span>
+                    <span>280,000원</span>
+                </div>
+                <div class="expense-item">
+                    <span>숙소 (3박)</span>
+                    <span>320,000원</span>
+                </div>
+                <div class="expense-item">
+                    <span>교통비 (라피트, 지하철 등)</span>
+                    <span>45,000원</span>
+                </div>
+                <div class="expense-item">
+                    <span>식비</span>
+                    <span>150,000원</span>
+                </div>
+                <div class="expense-item">
+                    <span>입장료 & 기타</span>
+                    <span>25,000원</span>
+                </div>
+                <div class="expense-item">
+                    <span>쇼핑</span>
+                    <span>30,000원</span>
+                </div>
+                <div class="expense-item">
+                    <span>총 합계</span>
+                    <span>850,000원</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wave -->
+    <div class="wave-divider" style="background: var(--surface);">
+        <svg viewBox="0 0 1200 60" preserveAspectRatio="none">
+            <path d="M0,0 C300,60 900,60 1200,0 L1200,60 L0,60 Z" fill="var(--background)"/>
+        </svg>
+    </div>
+
+    <!-- Tips -->
+    <section class="section tips-section" id="tips">
+        <div class="container">
+            <p class="section-label reveal">Practical Tips</p>
+            <h2 class="section-title reveal">가기 전에 알면 좋은 것들.</h2>
+
+            <div>
+                <div class="tip-item reveal">
+                    <span class="tip-category">교통패스</span>
+                    <span class="tip-text">오사카 주유패스 vs 이코카. 관광지 입장 많이 할 거면 주유패스. 이동만 하면 이코카.</span>
+                </div>
+                <div class="tip-item reveal">
+                    <span class="tip-category">환전</span>
+                    <span class="tip-text">공항보다 난바역 근처 환전소가 환율 좋음. 트래블월렛 카드도 유용.</span>
+                </div>
+                <div class="tip-item reveal">
+                    <span class="tip-category">줄서기</span>
+                    <span class="tip-text">인기 맛집은 오픈 시간 맞춰서 가면 줄 안 섬. 점심 피크(12~1시)는 피하기.</span>
+                </div>
+                <div class="tip-item reveal">
+                    <span class="tip-category">교토</span>
+                    <span class="tip-text">한큐선 이용하면 400엔으로 저렴하게 이동 가능. JR보다 쌈.</span>
+                </div>
+                <div class="tip-item reveal">
+                    <span class="tip-category">콘센트</span>
+                    <span class="tip-text">110V, A타입. 한국 플러그 안 맞으니 어댑터 필수.</span>
+                </div>
+                <div class="tip-item reveal">
+                    <span class="tip-category">언어</span>
+                    <span class="tip-text">관광지는 한국어 메뉴 많음. 파파고, 구글 번역 앱 준비하면 편함.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Wave -->
+    <div class="wave-divider flip" style="background: var(--background);">
+        <svg viewBox="0 0 1200 60" preserveAspectRatio="none">
+            <path d="M0,60 C300,0 900,0 1200,60 L1200,60 L0,60 Z" fill="var(--surface)"/>
+        </svg>
+    </div>
+
+    <!-- Packing -->
+    <section class="section packing-section">
+        <div class="container">
+            <p class="section-label reveal">Packing List</p>
+            <h2 class="section-title reveal">챙겨간 것들.</h2>
+
+            <div class="packing-grid">
+                <div class="packing-item reveal">🔌 멀티어댑터</div>
+                <div class="packing-item reveal">🔋 보조배터리</div>
+                <div class="packing-item reveal">👟 편한 운동화</div>
+                <div class="packing-item reveal">☂️ 접이식 우산</div>
+                <div class="packing-item reveal">💊 상비약</div>
+                <div class="packing-item reveal">📱 포켓와이파이</div>
+                <div class="packing-item reveal">🧴 세면도구</div>
+                <div class="packing-item reveal">💳 트래블카드</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Review -->
+    <section class="review-section">
+        <div class="container reveal">
+            <p class="section-label">Review</p>
+            <h2 class="section-title">여행을 마치며.</h2>
+            <p class="review-quote">
+                "혼자여도 전혀 심심하지 않았던 오사카.<br>
+                먹고, 걷고, 또 먹고.<br>
+                다음엔 유니버셜 스튜디오 도전!"
+            </p>
+            <div class="review-rating">⭐⭐⭐⭐⭐</div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>2024.11 오사카 여행 기록</p>
+    </footer>
+
+    <script>
+        // Scroll Progress
+        function updateScrollProgress() {
+            const scrollTop = window.scrollY;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            const progress = (scrollTop / docHeight) * 100;
+            document.getElementById('scrollProgress').style.width = progress + '%';
+        }
+
+        // Nav visibility
+        function updateNav() {
+            const nav = document.getElementById('nav');
+            if (window.scrollY > window.innerHeight * 0.5) {
+                nav.classList.add('visible');
+            } else {
+                nav.classList.remove('visible');
+            }
+        }
+
+        // Hero Parallax
+        function updateHeroParallax() {
+            const scrollY = window.scrollY;
+            const vh = window.innerHeight;
+            if (scrollY < vh) {
+                const heroBg = document.getElementById('heroBg');
+                const heroContent = document.getElementById('heroContent');
+                const ratio = scrollY / vh;
+
+                heroBg.style.transform = `translateY(${scrollY * 0.3}px) scale(1.1)`;
+                heroContent.style.opacity = 1 - ratio * 0.8;
+                heroContent.style.transform = `translateY(${-scrollY * 0.15}px)`;
+            }
+        }
+
+        // Scroll Reveal
+        function checkReveal() {
+            const reveals = document.querySelectorAll('.reveal');
+            const windowHeight = window.innerHeight;
+
+            reveals.forEach(el => {
+                const top = el.getBoundingClientRect().top;
+                const revealPoint = 100;
+
+                if (top < windowHeight - revealPoint) {
+                    el.classList.add('visible');
+                }
+            });
+        }
+
+        // Throttle
+        let ticking = false;
+        function onScroll() {
+            if (!ticking) {
+                requestAnimationFrame(() => {
+                    updateScrollProgress();
+                    updateNav();
+                    updateHeroParallax();
+                    checkReveal();
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        }
+
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('load', () => {
+            checkReveal();
+            updateScrollProgress();
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
